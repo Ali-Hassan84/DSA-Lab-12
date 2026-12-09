@@ -1,0 +1,21 @@
+Task 1: BFS routing
+
+PASS  A3 to E3 has a route even with the gate closed
+Route A3 to E3: B3, C3, D3, E3
+PASS  checkpoint route is B3, C3, D3, E3
+PASS  starting tile is omitted
+PASS  selecting the current endpoint adds zero moves
+PASS  wall target C2 is rejected
+PASS  target below the board is rejected
+PASS  target above the board is rejected
+PASS  target right of the board is rejected
+PASS  unreachable waypoint is rejected
+PASS  neighbors are examined up, right, down, left (route B2 to A1 goes up first)
+PASS  route length is the shortest possible
+PASS  blocking the gate makes E3 unreachable from A3
+PASS  A3 to B4 still works with the gate blocked
+PASS  all 10 floor tiles are reachable from A3
+PASS  6 floor tiles are reachable from A3 with the gate blocked
+PASS  distance map holds 4 for E3 and -1 for a wall
+
+All checks passed

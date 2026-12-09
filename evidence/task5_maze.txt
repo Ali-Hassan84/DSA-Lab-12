@@ -1,0 +1,78 @@
+Task 5: seeded maze with iterative DFS
+
+Seed 1
+  # # # # # # # 
+  # . # . . . # 
+  # . # # # . # 
+  # . # . . . # 
+  # . # . # . # 
+  # . . . # . # 
+  # # # # # # # 
+  rooms visited 9, passages carved 8, floor tiles reachable by BFS 17
+
+PASS  seed 1: 9 rooms visited
+PASS  seed 1: 8 passages carved
+PASS  seed 1: 17 floor tiles reachable
+PASS  seed 1: outer border intact
+Seed 7
+  # # # # # # # 
+  # . # . . . # 
+  # . # # # . # 
+  # . . . . . # 
+  # # # # # . # 
+  # . . . . . # 
+  # # # # # # # 
+  rooms visited 9, passages carved 8, floor tiles reachable by BFS 17
+
+PASS  seed 7: 9 rooms visited
+PASS  seed 7: 8 passages carved
+PASS  seed 7: 17 floor tiles reachable
+PASS  seed 7: outer border intact
+Seed 42
+  # # # # # # # 
+  # . . . # . # 
+  # # # . # . # 
+  # . # . # . # 
+  # . # . # . # 
+  # . . . . . # 
+  # # # # # # # 
+  rooms visited 9, passages carved 8, floor tiles reachable by BFS 17
+
+PASS  seed 42: 9 rooms visited
+PASS  seed 42: 8 passages carved
+PASS  seed 42: 17 floor tiles reachable
+PASS  seed 42: outer border intact
+Seed 2026
+  # # # # # # # 
+  # . # . . . # 
+  # . # # # . # 
+  # . . . # . # 
+  # # # . # . # 
+  # . . . . . # 
+  # # # # # # # 
+  rooms visited 9, passages carved 8, floor tiles reachable by BFS 17
+
+PASS  seed 2026: 9 rooms visited
+PASS  seed 2026: 8 passages carved
+PASS  seed 2026: 17 floor tiles reachable
+PASS  seed 2026: outer border intact
+Seed 12345
+  # # # # # # # 
+  # . . . # . # 
+  # # # . # . # 
+  # . # . . . # 
+  # . # # # . # 
+  # . . . . . # 
+  # # # # # # # 
+  rooms visited 9, passages carved 8, floor tiles reachable by BFS 17
+
+PASS  seed 12345: 9 rooms visited
+PASS  seed 12345: 8 passages carved
+PASS  seed 12345: 17 floor tiles reachable
+PASS  seed 12345: outer border intact
+PASS  seeds 1 to 2000 all produce 9 rooms, 8 passages and 17 reachable floor tiles
+PASS  the same seed carves the same maze
+PASS  a second maze from the same generator is also valid
+PASS  different seeds produce different mazes
+
+All checks passed

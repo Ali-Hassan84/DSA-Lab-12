@@ -1,0 +1,22 @@
+Task 2: command lists and FIFO queues
+
+PASS  Runner route A3 to C3 adds 2 moves
+PASS  planned endpoint is C3
+PASS  next route starts from C3 and adds 2 moves
+PASS  Runner list is B3 C3 D3 E3
+PASS  Wait leaves the planned position unchanged
+PASS  Wait is stored as an idle command
+PASS  wall waypoint C2 is rejected and the list is intact
+Message: Rejected: C2 is a wall
+PASS  out of bounds waypoint is rejected and the list is intact
+Message: Rejected: target is outside the board
+PASS  selecting the current endpoint adds zero moves
+PASS  Clear Plan empties only the selected robot
+PASS  removeLast drops one command
+PASS  queues copy every list
+PASS  front of the Runner queue is the first command
+PASS  consuming a queue leaves the editable plan untouched
+PASS  queues are rebuilt in full when starting again
+PASS  commands leave the queue in first in first out order
+
+All checks passed

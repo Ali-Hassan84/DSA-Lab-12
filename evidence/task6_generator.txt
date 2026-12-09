@@ -1,0 +1,249 @@
+Task 6: objectives and winning replay
+
+PASS  seed 2026 generates a mission
+Seed 2026, accepted attempt 1, delivery tick 11
+Maze checks: rooms 9, passages 8, reachable floor tiles 17, Runner route moves 11
+
+Generated board
+    A B C D E F G 
+ 1  # # # # # # # 
+ 2  # E # T x . # 
+ 3  # p # # # . # 
+ 4  # R . . # . # 
+ 5  # # # . # . # 
+ 6  # S s . G o # 
+ 7  # # # # # # # 
+
+Runner B4, gate E6, core F6, exit E2, cart parking D2
+Engineer B2, plate B3, Scout B6, switch C6
+
+PASS  accepted maze has 9 rooms, 8 passages and 17 reachable floor tiles
+PASS  route has at least four moves
+PASS  core is unreachable with the gate blocked
+PASS  core is reachable with the gate open
+PASS  both support robots reach their objectives with the gate closed
+PASS  Engineer, plate, Scout and switch are four distinct positions
+PASS  the core sits one step after the gate on the route
+PASS  the cart parking tile is the dead end next to the exit
+Tick 1
+  Engineer: Move B3, moved to B3, gate opens
+  Scout: Move C6, moved to C6, cart frozen at D2
+  Runner: Move C4, moved to C4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner C4, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D4, moved to D4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D4, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D5, moved to D5
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D5, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 4
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D6, moved to D6
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D6, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 5
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move E6, moved to E6
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner E6, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 6
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F6, moved to F6, collects core
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F6, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 7
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F5, moved to F5
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F5, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 8
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F4, moved to F4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F4, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 9
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F3, moved to F3
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F3, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 10
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F2, moved to F2
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F2, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 11
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move E2, moved to E2, delivers core
+  Cart: not processed, run ended
+  State: Engineer B3, Scout C6, Runner E2, Cart D2 | Gate open | Core delivered | Cart frozen
+  Result: DELIVERED
+PASS  replaying the stored plan delivers on the reported tick
+
+Replay events:
+  Tick 1 | Engineer on plate B3 | Gate opens
+  Tick 1 | Scout on switch C6 | Cart frozen at D2
+  Tick 1 | E B3, S C6, R C4, Cart D2
+  Tick 2 | E B3, S C6, R D4, Cart D2
+  Tick 3 | E B3, S C6, R D5, Cart D2
+  Tick 4 | E B3, S C6, R D6, Cart D2
+  Tick 5 | E B3, S C6, R E6, Cart D2
+  Tick 6 | Runner collects core at F6
+  Tick 6 | E B3, S C6, R F6, Cart D2
+  Tick 7 | E B3, S C6, R F5, Cart D2
+  Tick 8 | E B3, S C6, R F4, Cart D2
+  Tick 9 | E B3, S C6, R F3, Cart D2
+  Tick 10 | E B3, S C6, R F2, Cart D2
+  Tick 11 | Runner delivers core at E2 | Mission complete
+  Tick 11 | E B3, S C6, R E2, Cart D2
+Tick 1
+  Engineer: Move B3, moved to B3, gate opens
+  Scout: Move C6, moved to C6, cart frozen at D2
+  Runner: Move C4, moved to C4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner C4, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D4, moved to D4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D4, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D5, moved to D5
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D5, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 4
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move D6, moved to D6
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner D6, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 5
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move E6, moved to E6
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner E6, Cart D2 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 6
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F6, moved to F6, collects core
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F6, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 7
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F5, moved to F5
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F5, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 8
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F4, moved to F4
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F4, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 9
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F3, moved to F3
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F3, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 10
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move F2, moved to F2
+  Cart: frozen at D2
+  State: Engineer B3, Scout C6, Runner F2, Cart D2 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 11
+  Engineer: queue empty, stays at B3
+  Scout: queue empty, stays at C6
+  Runner: Move E2, moved to E2, delivers core
+  Cart: not processed, run ended
+  State: Engineer B3, Scout C6, Runner E2, Cart D2 | Gate open | Core delivered | Cart frozen
+  Result: DELIVERED
+PASS  Reset and replay reproduces the outcome
+PASS  generating twice with the same seed gives an identical layout, plan and attempt number
+
+Forced rejection
+PASS  forcing rejection makes generation fail
+PASS  exactly 100 attempts are used before giving up
+Generation failed after 100 attempts. Load the fixed map instead.
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+PASS  the fixed map still runs after a failed generation
+
+Seed survey, seeds 1 to 500
+accepted 500, failed 0, highest accepted attempt 8
+  accepted on attempt 1: 301 seeds
+  accepted on attempt 2: 117 seeds
+  accepted on attempt 3: 49 seeds
+  accepted on attempt 4: 18 seeds
+  accepted on attempt 5: 9 seeds
+  accepted on attempt 6: 4 seeds
+  accepted on attempt 8: 2 seeds
+PASS  all 500 seeds generate a mission within 100 attempts
+PASS  every generated mission is a verified win
+
+All checks passed

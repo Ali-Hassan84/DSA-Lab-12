@@ -1,0 +1,114 @@
+Task 3: one tick at a time
+
+PASS  a new simulation starts at tick 0 in planning
+Initial board
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  R . G o x 
+ 4  S s # # T 
+ 5  # # # # # 
+
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . R g o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . . R o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . . g R x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . . G . R 
+ 4  . S # # T 
+ 5  # # # # # 
+
+PASS  training plan delivers
+PASS  delivery happens on tick 4
+PASS  outcome is Delivered
+PASS  Runner ends on E3
+PASS  Engineer returned to A2
+PASS  cart stays frozen on E4
+PASS  gate is closed after the Engineer leaves
+PASS  stepping after a win changes nothing
+PASS  Reset returns to tick 0 and planning
+PASS  Reset clears the run history
+PASS  Reset restores the initial positions
+PASS  Reset restores core and cart state
+PASS  Reset preserves the editable plans
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+PASS  running again after Reset repeats the same trace
+PASS  an empty plan fails exactly after tick 12
+PASS  no tick runs after the timeout
+PASS  Engineer acts before the Runner within a tick
+
+All checks passed

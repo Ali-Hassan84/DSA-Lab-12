@@ -1,0 +1,562 @@
+Task 4: fixed mission traces
+Board legend: # wall, . floor, p plate, s switch, x exit, o core, G closed gate, g open gate, T cart, E Engineer, S Scout, R Runner
+
+=== Successful plan ===
+Engineer: B2, Wait, Wait, A2 | Scout: B4 | Runner: B3, C3, D3, E3
+
+Predicted positions after each tick (Engineer, Scout, Cart, Runner):
+  1: B2, B4, E4, B3
+  2: B2, B4, E4, C3
+  3: B2, B4, E4, D3
+  4: A2, B4, E4, E3
+
+PASS  tick 1 matches the prediction
+PASS  tick 2 matches the prediction
+PASS  tick 3 matches the prediction
+PASS  tick 4 matches the prediction
+PASS  successful plan delivers on tick 4
+
+Observed console trace:
+Initial board
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  R . G o x 
+ 4  S s # # T 
+ 5  # # # # # 
+
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . R g o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . . R o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . . g R x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . . G . R 
+ 4  . S # # T 
+ 5  # # # # # 
+
+
+=== Failed plan: both Engineer waits removed ===
+Engineer: B2, A2 | Scout: B4 | Runner: B3, C3, D3, E3
+Prediction: tick 1 is clean. On tick 2 the Engineer acts first and steps to A2, so the gate closes before the Runner acts.
+The Runner at B3 is blocked on C3 by the closed gate. Move C3 stays at the front of the Runner queue.
+
+PASS  tick 1 has no blocked move
+PASS  tick 2 has exactly one blocked move
+PASS  first blocked move is the Runner entering C3 on a closed gate
+PASS  Move C3 remains at the front of the Runner queue
+
+Observed console trace:
+Initial board
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  R . G o x 
+ 4  S s # # T 
+ 5  # # # # # 
+
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . R g o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 2
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 3
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 4
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 5
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 6
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 7
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 8
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 9
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 10
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 11
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 12
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move C3 blocked by closed gate, stays at B3, Move retained
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner B3, Cart E4 | Gate closed | Core on map | Cart frozen
+  Result: FAILED (tick limit)
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . R G o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+PASS  the failed plan times out after tick 12
+PASS  Runner never leaves B3
+
+=== Fewest Engineer waits ===
+Every placement of 0, 1 and 2 Engineer waits around the commands B2 and A2:
+  waits=0  [B2, A2]  -> failed
+  waits=1  [B2, A2, Wait]  -> failed
+  waits=1  [B2, Wait, A2]  -> delivered on tick 4
+  waits=1  [Wait, B2, A2]  -> delivered on tick 4
+  waits=2  [B2, A2, Wait, Wait]  -> failed
+  waits=2  [B2, Wait, A2, Wait]  -> delivered on tick 4
+  waits=2  [B2, Wait, Wait, A2]  -> delivered on tick 4
+  waits=2  [Wait, B2, A2, Wait]  -> delivered on tick 4
+  waits=2  [Wait, B2, Wait, A2]  -> delivered on tick 4
+  waits=2  [Wait, Wait, B2, A2]  -> delivered on tick 5
+PASS  the fewest Engineer waits that restore success is 1
+
+Repaired plan: Engineer B2, Wait, A2
+Observed console trace:
+Initial board
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  R . G o x 
+ 4  S s # # T 
+ 5  # # # # # 
+
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . R g o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  . E # # # 
+ 3  . . R o x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 3
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer A2, Scout B4, Runner D3, Cart E4 | Gate closed | Core carried | Cart frozen
+  Result: running
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . . G R x 
+ 4  . S # # T 
+ 5  # # # # # 
+
+Tick 4
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+    A B C D E 
+ 1  # # # # # 
+ 2  E p # # # 
+ 3  . . G . R 
+ 4  . S # # T 
+ 5  # # # # # 
+
+PASS  repaired plan with one wait delivers on tick 4
+PASS  zero waits fails
+
+Why zero waits fails: the Engineer is processed first each tick. With no wait it leaves the plate on tick 2 and the gate closes before the Runner tries to enter C3.
+Why one wait is enough: the wait keeps the Engineer on the plate through tick 2, the Runner enters the gate that tick, and a robot already inside a closed gate may leave, so the Engineer can go on tick 3.
+
+=== Additional checks ===
+Clear the Scout plan
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: queue empty, stays at A4
+  Runner: Move B3, moved to B3
+  Cart: moves to E3
+  State: Engineer B2, Scout A4, Runner B3, Cart E3 | Gate open | Core on map | Cart moving
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at A4
+  Runner: Move C3, moved to C3
+  Cart: moves to E4
+  State: Engineer B2, Scout A4, Runner C3, Cart E4 | Gate open | Core on map | Cart moving
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at A4
+  Runner: Move D3, moved to D3, collects core
+  Cart: moves to E3
+  State: Engineer B2, Scout A4, Runner D3, Cart E3 | Gate open | Core carried | Cart moving
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at A4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: moves to E4
+  State: Engineer A2, Scout A4, Runner D3, Cart E4 | Gate closed | Core carried | Cart moving
+  Result: running
+Tick 5
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at A4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout A4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart moving
+  Result: DELIVERED
+PASS  the moving cart blocks E3 and the Runner retries
+PASS  the Runner wins on tick 5
+Events:
+  Tick 1 | Engineer on plate B2 | Gate opens
+  Tick 1 | E B2, S A4, R B3, Cart E3
+  Tick 2 | E B2, S A4, R C3, Cart E4
+  Tick 3 | Runner collects core at D3
+  Tick 3 | E B2, S A4, R D3, Cart E3
+  Tick 4 | Engineer leaves plate | Gate closes
+  Tick 4 | Runner at D3 | E3 blocked by the cart | Move retained
+  Tick 4 | E A2, S A4, R D3, Cart E4
+  Tick 5 | Runner delivers core at E3 | Mission complete
+  Tick 5 | E A2, S A4, R E3, Cart E4
+
+Delay the Scout by one tick
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Wait, waits at A4
+  Runner: Move B3, moved to B3
+  Cart: moves to E3
+  State: Engineer B2, Scout A4, Runner B3, Cart E3 | Gate open | Core on map | Cart moving
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: Move B4, moved to B4, cart frozen at E3
+  Runner: Move C3, moved to C3
+  Cart: frozen at E3
+  State: Engineer B2, Scout B4, Runner C3, Cart E3 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E3
+  State: Engineer B2, Scout B4, Runner D3, Cart E3 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 5
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 6
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 7
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 8
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 9
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 10
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 11
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: running
+Tick 12
+  Engineer: queue empty, stays at A2
+  Scout: queue empty, stays at B4
+  Runner: Move E3 blocked by the cart, stays at D3, Move retained
+  Cart: frozen at E3
+  State: Engineer A2, Scout B4, Runner D3, Cart E3 | Gate closed | Core carried | Cart frozen
+  Result: FAILED (tick limit)
+PASS  the switch freezes the cart on E3
+PASS  the Runner cannot deliver before the deadline
+
+Append waypoint C2: Rejected: C2 is a wall
+PASS  the wall destination is rejected and existing commands stay intact
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+
+Reset and repeat
+Tick 1
+  Engineer: Move B2, moved to B2, gate opens
+  Scout: Move B4, moved to B4, cart frozen at E4
+  Runner: Move B3, moved to B3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner B3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 2
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move C3, moved to C3
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner C3, Cart E4 | Gate open | Core on map | Cart frozen
+  Result: running
+Tick 3
+  Engineer: Wait, waits at B2
+  Scout: queue empty, stays at B4
+  Runner: Move D3, moved to D3, collects core
+  Cart: frozen at E4
+  State: Engineer B2, Scout B4, Runner D3, Cart E4 | Gate open | Core carried | Cart frozen
+  Result: running
+Tick 4
+  Engineer: Move A2, moved to A2, gate closes
+  Scout: queue empty, stays at B4
+  Runner: Move E3, moved to E3, delivers core
+  Cart: not processed, run ended
+  State: Engineer A2, Scout B4, Runner E3, Cart E4 | Gate closed | Core delivered | Cart frozen
+  Result: DELIVERED
+PASS  both runs produce the same sequence of events and outcome
+
+All checks passed
