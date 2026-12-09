@@ -1,8 +1,8 @@
-# CS-250 Lab 12: Core Relay
+# DSA Lab 12: Core Relay
 
 ## Build
 
-With raylib installed (Windows MSVC/MinGW or Linux) so `find_package(raylib)` works:
+With raylib installed:
 
 ```bash
 cmake -S . -B build
