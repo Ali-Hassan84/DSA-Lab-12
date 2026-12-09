@@ -1,0 +1,45 @@
+cmake_minimum_required(VERSION 3.16)
+project(CoreRelay LANGUAGES C CXX)
+
+option(RELAY_BUILD_WINDOW "Build the raylib window programs" ON)
+option(RELAY_BUILD_TESTS "Build the console trace and check programs" ON)
+set(RELAY_RAYLIB_SOURCE_DIR "" CACHE PATH "Optional path to an unpacked raylib source tree")
+
+file(GLOB RELAY_CORE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+list(FILTER RELAY_CORE_SOURCES EXCLUDE REGEX "main\\.cpp$")
+
+add_library(relay_core STATIC ${RELAY_CORE_SOURCES})
+target_include_directories(relay_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(relay_core PUBLIC cxx_std_17)
+
+if(RELAY_BUILD_TESTS)
+    file(GLOB RELAY_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp)
+    foreach(test_source ${RELAY_TEST_SOURCES})
+        get_filename_component(test_name ${test_source} NAME_WE)
+        add_executable(${test_name} ${test_source})
+        target_link_libraries(${test_name} PRIVATE relay_core)
+        target_include_directories(${test_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    endforeach()
+endif()
+
+if(RELAY_BUILD_WINDOW)
+    if(RELAY_RAYLIB_SOURCE_DIR)
+        set(BUILD_EXAMPLES OFF CACHE BOOL "Build raylib examples" FORCE)
+        add_subdirectory("${RELAY_RAYLIB_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/raylib")
+    else()
+        find_package(raylib CONFIG REQUIRED)
+    endif()
+
+    file(GLOB RELAY_UI_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/*.cpp)
+    add_library(relay_ui STATIC ${RELAY_UI_SOURCES})
+    target_link_libraries(relay_ui PUBLIC relay_core raylib)
+
+    add_executable(core_relay src/main.cpp)
+    target_link_libraries(core_relay PRIVATE relay_ui)
+
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/warmup/warmup.cpp)
+        add_executable(warmup warmup/warmup.cpp)
+        target_link_libraries(warmup PRIVATE raylib)
+        target_compile_features(warmup PRIVATE cxx_std_17)
+    endif()
+endif()
